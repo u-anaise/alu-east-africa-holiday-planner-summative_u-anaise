@@ -319,7 +319,7 @@ async function compareCountries() {
 
   if (dates.length === 0) {
     compareTable.hidden = true;
-    shownMessage("No holidays were found for these countries in " + year + ".", false, compareMessage);
+    showMessage("No holidays were found for these countries in " + year + ".", false, compareMessage);
     return;
   }
 
@@ -349,9 +349,9 @@ async function compareCountries() {
       onlyB= onlyB + 1;
     }
 
-    addCell(row, data);
-    if (nameA) { addCell(row, namesA.join(", ")); } else { addCell(row, "-"); }
-    if (nameB) { addCell(row, namesB.join(", ")); } else { addCell(row, "-"); }
+    addCell(row, date);
+    if (namesA) { addCell(row, namesA.join(", ")); } else { addCell(row, "-"); }
+    if (namesB) { addCell(row, namesB.join(", ")); } else { addCell(row, "-"); }
     addCell(row, status);
     compareBody.appendChild(row);
   }

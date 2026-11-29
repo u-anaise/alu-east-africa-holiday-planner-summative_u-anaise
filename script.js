@@ -12,12 +12,15 @@ var messageBox=document.getElementById("message");
 var table=document.getElementById("results");
 var tableBody=document.getElementById("resultsBody");
 
-function showMessage(text, isError){
-  messageBox.textContent=text;
+function showMessage(text, isError, box){
+  if (!box) {
+    box=messageBox;
+  }
+  box.textContent=text;
   if(isError) {
-    messageBox.className="error";
+    box.className="error";
   }else {
-    messageBox.className="";
+    box.className="";
   }
 }
 
@@ -223,3 +226,138 @@ loadButton.addEventListener("click", loadHolidays);
 searchInput.addEventListener("input", showTable);
 monthSelect.addEventListener("change", showTable);
 sortSelect.addEventListener("change", showTable);
+
+var countryA=document.getElementById("countryA");
+var countryB=document.getElementById("countryB");
+var compareYear=document.getElementById("compareYear");
+var compareButton=document.getElementById("compareButton");
+var compareMessage=document.getElementById("compareMessage");
+var compareTable=document.getElementById("compareTable");
+var compareBody=document.getElementById("compareBody");
+var headA=document.getElementById("headA");
+var headB=document.getElementById("headB");
+
+function copyCountryOptions(target) {
+  for (var i=0; i<countrySelect.options.length; i++) {
+    target.appendChild(countrySelect.options[i].cloneNode(true));
+  }
+}
+
+copyCountryOptions(countryA);
+copyCountryOptions(countryB);
+countryB.selectedIndex=1;
+
+function groupByDate(list) {
+  var groups={};
+  for (var i=0; i<list.length; i++) {
+    var h=list[i];
+    if(!groups[h.iso]) {
+      groups[h.iso] = [];
+    }
+    groups[h.iso].push(h.name);
+  }
+  return groups;
+}
+
+async function getHolidayList(country, year) {
+  var key="holidays-" + country + "-" + year;
+  var list=readSaved(key);
+  if (list=== null) {
+    list=await fetchFromApi(country, year);
+    saveCopy(key,list);
+  }
+  return list;
+}
+
+async function compareCountries() {
+  var codeA=countryA.value;
+  var codeB=countryB.value;
+  var nameA=countryA.options[countryA.selectedIndex].text;
+  var nameB=countryB.options[countryB.selectedIndex].text;
+  var year=Number(compareYear.value);
+
+  if(codeA === codeB) {
+    showMessage("Please choose two different countries.", true, compareMessage);
+    return;
+  }
+  if (!Number.isInteger(year) || year < 2000 || year > 2100) {
+    showMessage("Please enter a year between 2000 and 2100.", true, compareMessage);
+    return;
+  }
+  if (typeof API_KEY === "undefined" || API_KEY === "PUT_YOUR_KEY_HERE") {
+    showMessage("No API key found. Copy config.example.js to config.js and add your key.", true, compareMessage);
+    return;
+  }
+
+  showMessage("Loading both countries...", false, compareMessage);
+  compareButton.disabled = true;
+  var listA;
+  var listB;
+  try {
+    listA = await getHolidayList(codeA, year);
+    listB= await getHolidayList(codeB, year);
+  } catch (error) {
+    showMessage(error.message, true, compareMessage);
+    compareButton.disabled = false;
+    return;
+  }
+  compareButton.disabled= false;
+
+  var groupsA=groupByDate(listA);
+  var groupsB=groupByDate(listB);
+
+  var dates = [];
+  for (var dateA in groupsA) {
+    dates.push(dateA);
+  }
+  for (var dateB in groupsB) {
+    if(!groupsA[dateB]) {
+      dates.push(dateB);
+    }
+  }
+  dates.sort();
+
+  if (dates.length === 0) {
+    compareTable.hidden = true;
+    shownMessage("No holidays were found for these countries in " + year + ".", false, compareMessage);
+    return;
+  }
+
+  headA.textContent = nameA;
+  headB.textContent=nameB;
+  compareBody.textContent="";
+
+  var shared = 0;
+  var onlyA=0;
+  var onlyB=0;
+  for(var i=0;i<dates.length; i++) {
+    var date=dates[i];
+    var namesA=groupsA[date];
+    var namesB=groupsB[date];
+    var status;
+    var row=document.createElement("tr");
+
+    if (namesA && namesB) {
+      status = "Both";
+      shared = shared +1;
+      row.className = "both";
+    } else if (namesA) {
+      status = "Only " + nameA;
+      onlyA = onlyA + 1;
+    } else {
+      status = "Only " + nameB;
+      onlyB= onlyB + 1;
+    }
+
+    addCell(row, data);
+    if (nameA) { addCell(row, namesA.join(", ")); } else { addCell(row, "-"); }
+    if (nameB) { addCell(row, namesB.join(", ")); } else { addCell(row, "-"); }
+    addCell(row, status);
+    compareBody.appendChild(row);
+  }
+
+  compareTable.hidden = false;
+  showMessage(nameA + " and " + nameB + " in " + year + ". Shared dates: " + shared + ". Only in " + nameA + ": " + onlyA + ". Only in " + nameB + ": " + onlyB + ".", false, compareMessage);
+}
+
+compareButton.addEventListener("click", compareCountries);

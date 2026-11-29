@@ -82,14 +82,15 @@ button:hover { background: var(--slate); }
 button:disabled { background: var(--grey); color: var(--slate); cursor: wait; }
 input:focus, select:focus, button:focus { outline: 3px solid var(--weird); outline-offset: 1px; }
 
-#message { min-height: 1.5em; margin:6px 0; }
-#message.error { color: var(--brick); font-weight: bold; border-left: 4px solid var(--brick); padding-left: 10px; }
+#message, #compareMessage { min-height: 1.5em; margin:6px 0; }
+.error { color: var(--brick); font-weight: bold; border-left: 4px solid var(--brick); }
 
 .table-wrap { overflow-x: auto; margin-bottom: 20px; }
 table { width: 100%; border-collapse: collapse; background: var(--paper); }
 th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--grey); }
 th { background: var(--grey);font-size: 0.85rem; }
 tbody tr:hover { background: var(--page); }
+tr.both td {background: #DCEBEE; }
 
 .tag {
   display: inline-block;

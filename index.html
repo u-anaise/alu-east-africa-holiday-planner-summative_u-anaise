@@ -7,71 +7,96 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header>
-    <h1>East Africa Holiday Planner</h1>
-    <p>Plan your perfect holiday! Location, Schedule, Duration... you name it, we got it.</p>
-  </header>
-  <main>
-    <section class="panel">
-      <label for="country">Country</label>
-      <select id="country">
-        <option value="RW">Rwanda</option>
-        <option value="KE">Kenya</option>
-        <option value="UG">Uganda</option>
-        <option value="TZ">Tanzania</option>
-        <option value="BI">Burundi</option>
-        <option value="SS">South Sudan</option>
-        <option value="CD">DR Congo</option>
-        <option value="SO">Somalia</option>
-      </select>
-      <label for="year">Year</label>
-      <input type="number" id="year" value="2026">
-      <button id="loadButton">Show holidays</button>
-    </section>
-    <section class="panel" id="filters" hidden>
-      <label for="search">Search by name</label>
-      <input type="text" id="search" placeholder="e.g. heroes">
-      <label for="month">Month</label>
-      <select id="month">
-        <option value="0">All months</option>
-        <option value="1">January</option>
-        <option value="2">February</option>
-        <option value="3">March</option>
-        <option value="4">April</option>
-        <option value="5">May</option>
-        <option value="6">June</option>
-        <option value="7">July</option>
-        <option value="8">August</option>
-        <option value="9">September</option>
-        <option value="10">October</option>
-        <option value="11">November</option>
-        <option value="12">December</option>
-      </select>
-      <label for="sort">Sort by</label>
-      <select id="sort">
-        <option value="dateAsc">Date (earliest first)</option>
-        <option value="dateDesc">Date (latest first)</option>
-        <option value="nameAsc">Name (A to Z)</option>
-      </select>
-    </section>
-    <p id="message"></p>
-    <div class="table-wrap">
-      <table id="results" hidden>
-        <thead>
-          <tr>
-            <th>Date</th>
-            <th>Day</th>
-            <th>Holiday</th>
-            <th>Type</th>
-            <th>Days to go</th>
-          </tr>
-        </thead>
-        <tbody id="resultsBody"></tbody>
-      </table>
+  <header class="site-header">
+    <div clas="inner">
+      <a class="brand" href="#top">East Africa Holiday Planner</a>
+      <nav>
+        <a href="#planner">Planner</a>
+        <a href="#compare">Compare</a>
+        <a href="#about">About</a>
+      </nav>
     </div>
+  </header>
+  <section class="hero" id="top">
+    <div class="inner">
+      <h1>Plan around the public holidays of East Africa</h1>
+      <p>See the holidays of eight countries, find your preferred long weekends and compare two countries side by side.</p>
+      <a class="cta" href="#planner">Start planning</a>
+    </div>
+  </section>
+  <main>
+    <section class="section" id="planner">
+      <h2>Holiday planner</h2>
+      <p class="intro">Pick a country and a year to see its public holidays. Search, filter by month or sort the list.</p>
+      <section class="panel">
+        <label for="country">Country</label>
+        <select id="country">
+          <option value="RW">Rwanda</option>
+          <option value="KE">Kenya</option>
+          <option value="UG">Uganda</option>
+          <option value="TZ">Tanzania</option>
+          <option value="BI">Burundi</option>
+          <option value="SS">South Sudan</option>
+          <option value="CD">DR Congo</option>
+          <option value="SO">Somalia</option>
+        </select>
+        <label for="year">Year</label>
+        <input type="number" id="year" value="2026">
+        <button id="loadButton">Show holidays</button>
+      </section>
+      <section class="panel" id="filters" hidden>
+        <label for="search">Search by name</label>
+        <input type="text" id="search" placeholder="e.g. heroes">
+        <label for="month">Month</label>
+        <select id="month">
+          <option value="0">All months</option>
+          <option value="1">January</option>
+          <option value="2">February</option>
+          <option value="3">March</option>
+          <option value="4">April</option>
+          <option value="5">May</option>
+          <option value="6">June</option>
+          <option value="7">July</option>
+          <option value="8">August</option>
+          <option value="9">September</option>
+          <option value="10">October</option>
+          <option value="11">November</option>
+          <option value="12">December</option>
+        </select>
+        <label for="sort">Sort by</label>
+        <select id="sort">
+          <option value="dateAsc">Date (earliest first)</option>
+          <option value="dateDesc">Date (latest first)</option>
+          <option value="nameAsc">Name (A to Z)</option>
+        </select>
+      </section>
+      <p id="message"></p>
+      <div class="table-wrap">
+        <table id="results" hidden>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Day</th>
+              <th>Holiday</th>
+              <th>Type</th>
+              <th>Days to go</th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody"></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="section" id="about">
+      <h2>About this project</h2>
+      <p>This helps you plan around the public holidays of the eight East African Community.</p>
+      <p>The holiday data comes from the <a href="https://calendarific.com">Calendarific API</a>. Results are kept in your browser for repeat visits, so the 500 free request limit that we get lasts.</p>
+      <p>Color palette credits: "peoples holiday 2" by Ashley Wood, from Adobe Color.</p>
+    </section>
   </main>
 
-  <footer>Holiday data from <a href="https://calendarific.com">Calendarific</a>.</a></footer>
+  <footer>
+    <div class="inner">East Africa Holiday Planner. Holiday data from <a href="https://calendarific.com">Calendarific</a></div>
+  </footer>
   <script src="config.js"></script>
   <script src="script.js"></script>
 </body>

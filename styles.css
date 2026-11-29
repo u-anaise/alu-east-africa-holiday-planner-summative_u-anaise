@@ -1,6 +1,6 @@
 :root {
   --teal: #2F7B8F;
-  --slate: #294e58;
+  --slate: #294E58;
   --grey: #D8DAD6;
   --weird: #BE8472;
   --brick: #A75043;
@@ -20,24 +20,26 @@ body {
   line-height: 1.5;
 }
 
-header {
-  background:  var(--slate);
-  color: var(--paper);
-  padding: 28px 20px 22px;
-  border-bottom: 6px solid var(--grey);
-}
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
 
-header h1 {
-  margin: 0 0 4px;
-  font-family: Georgia, serif;
-  font-size: 1.9rem;
-}
+.inner {max-width: 960px; margin: 0 auto; padding: 0 20px; }
 
-header p { margin: 0; color: var(--grey); }
+.site-header { position: sticky; top: 0; z-index: 10; background: var(--slate); border-bottom: 4px solid var(--weird); }
+.site-header .inner {display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.brand { padding: 12px 0; color: var(--paper); font-family: Georgia, serif; font-size: 1.15rem; font-weight: bold; text-decoration: none;}
+.site-header nav a { display: inline-block; padding: 14px 12px; color: var(--grey); text-decoration: none;}
+.site-header nav a:hover { background: var(--teal); color: white;}
 
-main, header > * { max-width: 900px; margin-left: auto; margin-right: auto; }
+.hero { background: var(--teal); color: white; padding: 56px 0 60px;}
+.hero h1 { max-width: 16em; margin: 0 0 12px; font-family: Georgia, serif; font-size: 2.3rem; line-height: 1.2;}
+.hero p { max-width: 36em; margin: 0 0 24px; font-size: 1.1rem;}
+.cta {display: inline-block; padding: 10px 22px; background: var(--paper); color: var(--slate); font-weight: bold; text-decoration: none; border-bottom: 4px solid var(--weird);}
+.cta:hover { background: white;}
 
-main{ padding: 20px; }
+.section { max-width: 960px; margin: 0 auto; padding: 36px 20px 12px;}
+.section + .section {border-top: 1px solid var(--grey);}
+.section h2 { margin: 0 0 4px; font-family: Georgia, serif; font-size: 1.6rem;}
+.intro { margin: 0 0 16px;}
 
 .panel {
   display: flex;
@@ -62,7 +64,7 @@ label {
 select, input {
   font-size: 1rem;
   padding: 7px 8px;
-  border: 1px solid (--slate);
+  border: 1px solid var(--slate);
   background: white;
   color: var(--slate);
 }
@@ -83,7 +85,7 @@ input:focus, select:focus, button:focus { outline: 3px solid var(--weird); outli
 #message { min-height: 1.5em; margin:6px 0; }
 #message.error { color: var(--brick); font-weight: bold; border-left: 4px solid var(--brick); padding-left: 10px; }
 
-.table-wrap { overflow-x: auto; }
+.table-wrap { overflow-x: auto; margin-bottom: 20px; }
 table { width: 100%; border-collapse: collapse; background: var(--paper); }
 th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--grey); }
 th { background: var(--grey);font-size: 0.85rem; }
@@ -99,5 +101,6 @@ tbody tr:hover { background: var(--page); }
   border: 1px solid var(--weird);
 }
 
-footer { text-align: center; padding: 20px; font-size: 0.85rem; }
-footer a {color: var(--teal); }
+footer { margin-top: 30px; padding: 22px 0; background:  var(--slate); color: var(--grey); font-size: 0.9rem; }
+footer a {color: var(--paper); }
+a { color: var(--teal); }

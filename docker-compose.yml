@@ -1,0 +1,8 @@
+services:
+  web:
+    build: .
+    ports:
+      # - "${PORT:-8080}:80"
+      - "8090:80"
+    volumes:
+      - ./config.js:/usr/share/nginx/html/config.js:ro

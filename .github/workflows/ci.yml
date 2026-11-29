@@ -1,0 +1,30 @@
+name: CI
+
+on: [push]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Make sure the API key file is not in the repo
+        run: |
+          if git ls-files | grep-x "config.js"; then
+            echo "config.js must not be committed"
+            exit 1
+          fi
+
+      - name: Check that the main files exist
+        run: |
+          test -f index.html
+          test -f styles.css
+          test -f script.js
+          test -f config.example.js
+
+      - name: Check the JavaScript for sysntax errors
+        run: node --check script.js
+
+      - name: Build the Docker image
+        run: docker build -t holiday planner .

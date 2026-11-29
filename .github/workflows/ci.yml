@@ -27,4 +27,4 @@ jobs:
         run: node --check script.js
 
       - name: Build the Docker image
-        run: docker build -t holiday planner .
+        run: docker build -t holiday-planner .

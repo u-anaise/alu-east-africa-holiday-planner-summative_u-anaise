@@ -3,7 +3,7 @@
 A web app that shows the public holidays of the eight East African Community countries, so students and travellers can plan assignments, trips and long weekends.
 
 - **Live site:** https://www.webserverana.tech/holiday/
-- **Demo video:** VIDEO_LINK
+- **Demo video:** https://youtu.be/_eJubn2g0Ts
 - **Repository:** https://github.com/u-anaise/alu-east-africa-holiday-planner-summative_u-anaise
 
 ## What it does

@@ -14,6 +14,9 @@ A web app that shows the public holidays of the eight East African Community cou
 - Compare two countries side by side. The table matches holidays by date and shows which dates are shared and which belong to only one country.
 - Clear error messages for a bad year, a rejected API key, no internet connection, a reached request limit, a server problem or unexpected data.
 
+## CodeVibe Extension
+At first, the extension was working so well until I mistakenly ctrl-Xed the whole content of style.css and got flagged when I added it back. Since then, my authorship percentage kept going up day by day and the ownership didn't move up. I've also spent a long time trying to correct that with no positive results, but decided to upload the report file eitherway because I have to. I hope you take that into consideration.
+
 ## Technologies
 
 HTML, CSS and JavaScript (no frameworks), the Calendarific API, Nginx and HAProxy for deployment, Docker and GitHub Actions for the bonus tasks.
